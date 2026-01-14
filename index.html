@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Love Journey - Ware Horse</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&family=Kalam&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ff4b6b; --bg: #050505; }
+        body { background: var(--bg); color: white; font-family: 'Prompt', sans-serif; margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        #heart-container { position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; z-index: 1; }
+        .hero h1 { font-size: 3.5rem; margin: 0; background: linear-gradient(45deg, #ff4b6b, #ffb6c1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .timeline-container { position: relative; max-width: 900px; margin: 0 auto; padding: 100px 20px; }
+        .timeline-line { position: absolute; left: 50%; width: 2px; height: 100%; background: linear-gradient(to bottom, var(--primary), transparent); transform: translateX(-50%); }
+
+        .milestone { width: 100%; display: flex; justify-content: center; align-items: center; margin-bottom: 150px; position: relative; z-index: 2; opacity: 0; transform: translateY(50px); transition: 1.5s all ease; }
+        .milestone.active { opacity: 1; transform: translateY(0); }
+        .milestone:nth-child(even) { flex-direction: row-reverse; }
+
+        .content { width: 45%; padding: 25px; border-radius: 25px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 75, 107, 0.2); transition: 0.4s; }
+        .content:hover { border-color: var(--primary); transform: translateY(-10px); box-shadow: 0 10px 30px rgba(255, 75, 107, 0.1); }
+        
+        /* บังคับรูปภาพให้ยืดหยุ่น (Responsive) ตามที่นายต้องการ */
+        .content img { 
+            width: 100%; 
+            height: auto; 
+            max-height: 450px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        .typewriter { overflow: hidden; white-space: nowrap; border-right: 2px solid var(--primary); width: 0; font-size: 1.3rem; color: var(--primary); font-weight: 600; }
+        .milestone.active .typewriter { animation: typing 2s steps(30, end) forwards, blink 0.5s step-end infinite; }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--primary) } }
+
+        .letter-section { padding: 150px 20px; text-align: center; }
+        .paper { 
+            max-width: 500px; margin: 30px auto; padding: 40px; background: #fffceb; color: #333; 
+            font-family: 'Kalam', cursive; border-radius: 5px; transform: rotate(-1deg);
+            box-shadow: 20px 20px 0px rgba(255, 75, 107, 0.1); display: none; text-align: left; line-height: 1.8; font-size: 1.1rem;
+        }
+
+        .btn-reveal { background: var(--primary); border: none; padding: 18px 45px; border-radius: 50px; color: white; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 1.1rem; box-shadow: 0 5px 20px rgba(255, 75, 107, 0.4); }
+        .btn-reveal:hover { transform: scale(1.1); background: #ff3355; }
+
+        @media (max-width: 768px) {
+            .milestone, .milestone:nth-child(even) { flex-direction: column; text-align: center; }
+            .content { width: 90%; }
+            .timeline-line { left: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="sad-love-piano.mp3" loop></audio>
+    <audio id="heartbeat-sound" src="heartbeat.mp3"></audio>
+    <audio id="success-sound" src="success-notif.mp3"></audio>
+    <audio id="fire-sound" src="firework.mp3"></audio>
+
+    <div id="heart-container"></div>
+
+    <section class="hero">
+        <h2 style="letter-spacing: 5px; opacity: 0.5;">WARE HORSE</h2>
+        <h1>Our Memory Recap</h1>
+        <p>ย้อนมองทุกความทรงจำในปี 2025...</p>
+        <p style="margin-top: 50px; font-size: 13px; opacity: 0.5; animation: bounce 2s infinite;">คลิกที่นี่ 1 ครั้งแล้วเลื่อนลง ↓</p>
+    </section>
+
+    <div class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <div class="milestone">
+            <div class="content">
+                <h3 class="typewriter">14 Feb - วันที่โลกสีชมพู</h3>
+                <p>จำช่อดอกไม้วันนั้นได้ไหม? เรายังเก็บรูปที่เธอเขินไว้ดูอยู่เลยนะ</p>
+                <img src="feb.jpg" alt="Memory 1">
+            </div>
+        </div>
+
+        <div class="milestone">
+            <div class="content">
+                <h3 class="typewriter">12 Aug - ทริปแห่งความสุข</h3>
+                <p>ทางจะไกลหรือรถจะติดแค่ไหน แค่มีเธอนั่งข้างๆ เราก็โอเคแล้ว</p>
+                <img src="aug.jpg" alt="Memory 2">
+            </div>
+        </div>
+
+        <div class="milestone">
+            <div class="content">
+                <h3 class="typewriter">31 Dec - คำสัญญาข้ามปี</h3>
+                <p>ขอบคุณที่อยู่ด้วยกันจนนาทีสุดท้ายของปี... และอยู่ต่อในปีนี้นะ</p>
+                <img src="dec.jpg" alt="Memory 3">
+            </div>
+        </div>
+    </div>
+
+    <section class="letter-section">
+        <button class="btn-reveal" onclick="showLetter()">คลิกเพื่ออ่านจดหมายถึงเธอ ❤️</button>
+        <div id="letter" class="paper">
+            <h3>ถึง คนพิเศษของฉัน,</h3>
+            <p>ความทรงจำที่ผ่านมาอาจจะเป็นแค่ช่วงเวลาสั้นๆ แต่มันมีความหมายกับเรามาก ขอบคุณที่เป็นแรงผลักดัน และขอบคุณที่เป็นความสบายใจให้กันเสมอมา...</p>
+            <p>ปี 2026 นี้ เรามาสร้างความทรงจำที่สวยงามยิ่งกว่าเดิมด้วยกันนะ</p>
+            <p style="text-align: right; margin-top: 30px;"><b>รักเธอเสมอ</b><br>ค่าย Ware Horse</p>
+        </div>
+    </section>
+
+    <script>
+        const bgMusic = document.getElementById('bg-music');
+        const hbSound = document.getElementById('heartbeat-sound');
+        const successSnd = document.getElementById('success-sound');
+        const fireSnd = document.getElementById('fire-sound');
+
+        // คลิกเพื่อปลดล็อกเสียง (กฎ Browser)
+        document.body.addEventListener('click', () => {
+            if(bgMusic.paused) {
+                bgMusic.volume = 0.3;
+                bgMusic.play();
+            }
+        }, { once: true });
+
+        // สร้างหัวใจลอย
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '110vh';
+            heart.style.opacity = Math.random() * 0.3;
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            container.appendChild(heart);
+            const anim = heart.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-120vh)' }], { duration: 6000 + Math.random() * 3000 });
+            anim.onfinish = () => heart.remove();
+        }
+        setInterval(createHeart, 600);
+
+        // ระบบ Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // เล่นเสียงหัวใจเมื่อเจอ Milestone
+                    hbSound.currentTime = 0;
+                    hbSound.volume = 0.4;
+                    hbSound.play().catch(()=>{});
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.milestone').forEach(m => observer.observe(m));
+
+        // เปิดจดหมายลับ
+        function showLetter() {
+            successSnd.play().catch(()=>{});
+            fireSnd.play().catch(()=>{});
+            
+            const letter = document.getElementById('letter');
+            letter.style.display = 'block';
+            letter.scrollIntoView({ behavior: 'smooth' });
+            
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.7 }, colors: ['#ff4b6b', '#ffffff', '#ffd700'] });
+        }
+    </script>
+</body>
+</html>
